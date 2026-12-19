@@ -1,41 +1,45 @@
-# 🌴 GoaBnB — Airbnb-style Goa trip planner (Streamlit)
+<div align="center">
 
-A mini Airbnb clone for a **Hyderabad → Goa** trip: **2 days / 2 nights, 2 adults**,
-with detailed homestay pricing, side-by-side price comparison and full end-to-end
-navigation (every button moves you between pages).
+# 🌴 GoaBnB — Goa trip planner
 
-## Run it
+### Streamlit demo | Sample data | Simulated booking flow
+
+![Streamlit](https://img.shields.io/badge/Streamlit-00B8D9?style=flat-square&logo=streamlit&logoColor=white)
+![Cyberpunk theme](https://img.shields.io/badge/Portfolio-7B2FF7?style=flat-square)
+
+</div>
+
+A Streamlit travel-planning demo for a two-day, two-night Hyderabad-to-Goa trip with two adults. It includes nine sample homestays, price comparison, a trip planner and a simulated booking flow.
+
+> Listings, travel fares and reviews are illustrative sample data. Payment and booking are simulated; the app does not connect to real travel inventory or a payment processor. This repository contains no MCP implementation.
+
+## Run
 
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Then open http://localhost:8501 in your browser.
+Open the local URL printed by Streamlit.
 
-## Pages & navigation map
+## Pages and navigation
 
-| Page | What's there | Buttons that navigate |
-|---|---|---|
-| 🏠 **Home** (`app.py`) | Hero banner, trip summary, featured homestays | Search stays · View details · Compare prices · Plan trip · Checkout · Browse all |
-| 🔍 **Search** (`pages/1_search.py`) | 9 homestays, filters (region/price/rating/sort), compare toggle | View details · + Compare · Compare prices → |
-| 🏠 **Listing details** (`pages/2_listing_details.py`) | Gallery, price breakdown, amenities, host, reviews | Back to results · Reserve · Add to comparison · Open comparison |
-| ⚖️ **Compare prices** (`pages/3_compare.py`) | Side-by-side fee-level comparison, BEST badges | Book · Details · Clear · Back · Browse more |
-| 🧭 **Trip planner** (`pages/4_trip_planner.py`) | Travel modes (flight/train/bus/car), day-wise itinerary, food & activities, grand total + Budget/Comfort/Luxury tiers | Change stay · Book selected stay |
-| 💳 **Checkout** (`pages/5_checkout.py`) | Guest form with validation, final fee breakdown | Change stay · Confirm & pay → payment |
-| 🔐 **Payment** (`pages/6_payment.py`) | Simulated gateway: Card (Luhn-checked) / UPI / Netbanking / Wallet + OTP verification & processing animation | Pay securely → OTP → confirmation · Resend OTP · Cancel |
-| 🎉 **Confirmation** (`pages/7_confirmation.py`) | **"Trip booked!"** message, booking ref & payment receipt | View trip plan · Book another stay · Back to home |
+| Page | Main content |
+|---|---|
+| Home (`app.py`) | Hero, trip summary and featured stays. |
+| Search (`pages/1_search.py`) | Nine sample stays; region, price and rating filters, sorting and comparison selection. |
+| Listing details (`pages/2_listing_details.py`) | Listing gallery, price breakdown, amenities, host and review information. |
+| Compare (`pages/3_compare.py`) | Side-by-side price and fee comparison. |
+| Trip planner (`pages/4_trip_planner.py`) | Flight, train, bus and car options, day-wise itinerary, food and activities, total estimate and budget/comfort/luxury tiers. |
+| Checkout (`pages/5_checkout.py`) | Guest form and final fee breakdown. |
+| Payment (`pages/6_payment.py`) | Simulated card, UPI, netbanking and wallet options; card-number validation, demo OTP and processing flow. |
+| Confirmation (`pages/7_confirmation.py`) | Demo confirmation, booking reference and receipt. |
 
-## Pricing model (per stay, 2 nights, 2 adults)
+## Sample pricing model
 
-- Nightly rate × 2 nights
-- One-time cleaning fee
-- GoaBnB service fee (14% of base + cleaning)
-- GST (12% — rooms under ₹7,500/night)
+The configured stay is two nights. The app calculates nightly rate × nights, a one-time cleaning fee, a 14% service fee on base plus cleaning, and a 12% GST estimate on base plus cleaning for rooms below ₹7,500 per night. These are demo calculations over sample values, not current offers or tax advice.
 
 ## Notes
 
-- All listings, travel fares and reviews are **sample data** for demo purposes —
-  not affiliated with Airbnb. (The live Airbnb MCP server scrape is currently
-  broken, so realistic illustrative prices are used instead.)
-- State (comparison set, selected stay, booking) lives in `st.session_state`.
+- Comparison state, selected stay and booking demo state are stored in `st.session_state`.
+- Do not enter real personal or payment information.
